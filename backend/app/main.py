@@ -1,6 +1,7 @@
 from fastapi import FastAPI
 from app.collectors.health import HealthCollector
 from fastapi.middleware.cors import CORSMiddleware
+from app.api.websocket import router as ws_router
 
 app = FastAPI()
 app.add_middleware(
@@ -10,6 +11,8 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+app.include_router(ws_router)
 
 @app.get("/api/health")
 def health():
