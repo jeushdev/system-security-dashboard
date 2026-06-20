@@ -11,6 +11,6 @@ class HealthCollector(BaseCollector):
             "memory_percent" : p.virtual_memory().percent ,
             "disk_percent" : p.disk_usage('/').percent,
             "load_avg" : p.getloadavg()[0],
-            "timestamp" : datetime.now(UTC)
+            "timestamp" : datetime.now(UTC).isoformat()
         }
 
