@@ -1,0 +1,30 @@
+function connectWebSocket() {
+    console.log("Attempting to connect to WebSocket...");
+    
+    const ws = new WebSocket('ws://localhost:8000/ws');
+
+    ws.onmessage = function(event) {
+        const data = JSON.parse(event.data);
+
+        const cpuCard = document.getElementById('cpu-card');
+        if (cpuCard) {
+            cpuCard.innerText = `CPU: ${data.cpu_percent}%`;
+        }
+    };
+
+    ws.onclose = function(event) {
+        console.warn("WebSocket disconnected. Reconnecting in 3 seconds...");
+
+        const cpuCard = document.getElementById('cpu-card');
+        if (cpuCard) {
+            cpuCard.innerText = 'CPU: Disconnected...';
+        }
+        setTimeout(connectWebSocket, 3000);
+    };
+
+    ws.onerror = function(error) {
+        console.error("WebSocket encountered an error: ", error);
+    };
+}
+
+connectWebSocket();
