@@ -1,5 +1,6 @@
 from pydantic import BaseModel
 from datetime import datetime
+from typing import Any
 
 class HealthMetric(BaseModel):
     cpu_percent: float
@@ -8,4 +9,8 @@ class HealthMetric(BaseModel):
     load_avg: float = []
     timestamp: datetime
 
-
+class PortEntry(BaseModel):
+    port: int
+    pid:  Any
+    process_name: str
+    flagged: bool
