@@ -10,6 +10,9 @@ function connectWebSocket() {
         if (cpuCard) {
             cpuCard.innerText = `CPU: ${data.cpu_percent}%`;
         }
+        if (typeof updateChart === "function") {
+            updateChart(data.cpu_percent, data.timestamp);
+        }
     };
 
     ws.onclose = function(event) {
