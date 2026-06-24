@@ -29,3 +29,7 @@ class ConnectionEntry(BaseModel):
     pid: Any
     process_name : str
     flagged: bool
+
+class AuthEntry(BaseModel):
+    time: str
+    message: str
