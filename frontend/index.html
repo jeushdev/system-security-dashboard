@@ -48,9 +48,26 @@
             </table>
         </div>
 
+        <div class="panel">
+            <h3>Active Network Connections</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Local Address</th>
+                        <th>Remote Address</th>
+                        <th>Process (PID)</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody id="connections-table-body">
+                    </tbody>
+            </table>
+        </div>
+
         <script src="js/charts.js" defer></script>
         <script src="js/panels/ports.js"></script>
         <script src="js/panels/processes.js"></script>
+        <script src="js/panels/connections.js"></script>
         <script src="js/main.js" defer></script>
     </body>
 </html>

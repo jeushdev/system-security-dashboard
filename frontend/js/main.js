@@ -19,6 +19,9 @@ function connectWebSocket() {
         if (data.processes) {
             renderProcesses(data.processes);
         }
+        if (data.connections) {
+        renderConnections(data.connections);
+        }
     };
 
     ws.onclose = function(event) {
