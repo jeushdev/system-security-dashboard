@@ -31,8 +31,26 @@
             </tbody>
         </table>
 
+        <div class="panel">
+            <h3>Running Processes (Top 20)</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>PID</th>
+                        <th>User</th>
+                        <th>CPU %</th>
+                        <th>RAM %</th>
+                    </tr>
+                </thead>
+                <tbody id="processes-table-body">
+                    </tbody>
+            </table>
+        </div>
+
         <script src="js/charts.js" defer></script>
         <script src="js/panels/ports.js"></script>
+        <script src="js/panels/processes.js"></script>
         <script src="js/main.js" defer></script>
     </body>
 </html>
