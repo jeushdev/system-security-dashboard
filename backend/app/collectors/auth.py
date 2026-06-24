@@ -8,7 +8,6 @@ class AuthCollector:
             result = subprocess.run(["powershell", "-Command", ps_script], capture_output=True, text=True)
 
             if not result.stdout.strip():
-                print("No failed logins")
                 logs = []
             else:
                 logs = json.loads(result.stdout)
