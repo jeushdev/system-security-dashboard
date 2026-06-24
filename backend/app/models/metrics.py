@@ -22,3 +22,10 @@ class ProcessEntry(BaseModel):
     cpu_percent: float
     memory_percent: float
     flagged: bool
+
+class ConnectionEntry(BaseModel):
+    local_addr: str
+    remote_addr: str
+    pid: Any
+    process_name : str
+    flagged: bool
