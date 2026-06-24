@@ -13,6 +13,9 @@ function connectWebSocket() {
         if (typeof updateChart === "function") {
             updateChart(data.cpu_percent, data.timestamp);
         }
+        if (data.ports) {
+            renderPorts(data.ports);
+        }
     };
 
     ws.onclose = function(event) {

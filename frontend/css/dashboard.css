@@ -4,3 +4,8 @@
     --accent-color: #5e45ff;
     --text-color: #000000;
 }
+
+.danger-row {
+    background-color: rgba(220, 38, 38, 0.2); 
+    color: #ff6b6b; 
+}
