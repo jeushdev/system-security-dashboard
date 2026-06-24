@@ -64,10 +64,25 @@
             </table>
         </div>
 
+        <div class="panel">
+            <h3>Failed Login Attempts (Brute Force Monitor)</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Timestamp</th>
+                        <th>Event Message</th>
+                    </tr>
+                </thead>
+                <tbody id="auth-table-body">
+                    </tbody>
+            </table>
+        </div>
+
         <script src="js/charts.js" defer></script>
         <script src="js/panels/ports.js"></script>
         <script src="js/panels/processes.js"></script>
         <script src="js/panels/connections.js"></script>
+        <script src="js/panels/auth.js"></script>
         <script src="js/main.js" defer></script>
     </body>
 </html>

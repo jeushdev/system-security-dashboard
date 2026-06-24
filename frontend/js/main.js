@@ -22,6 +22,9 @@ function connectWebSocket() {
         if (data.connections) {
         renderConnections(data.connections);
         }
+        if (data.auth_attempts) {
+        renderAuth(data.auth_attempts);
+        }
     };
 
     ws.onclose = function(event) {
