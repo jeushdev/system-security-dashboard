@@ -78,6 +78,26 @@
             </table>
         </div>
 
+        <div id="toast-container" class="toast-container"></div>
+
+        <div class="card alerts-card">
+            <h2><span class="icon">🚨</span> Active Alerts</h2>
+            <div class="table-container">
+                <table id="alerts-table">
+                    <thead>
+                        <tr>
+                            <th>Time</th>
+                            <th>Severity</th>
+                            <th>Source</th>
+                            <th>Message</th>
+                        </tr>
+                    </thead>
+                    <tbody id="alerts-body">
+                        </tbody>
+                </table>
+            </div>
+        </div>
+
         <script src="js/charts.js" defer></script>
         <script src="js/panels/ports.js"></script>
         <script src="js/panels/processes.js"></script>
