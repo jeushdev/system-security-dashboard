@@ -1,6 +1,7 @@
 from enum import Enum
-from pydantic import BaseModel, Field, UUID4
+from pydantic import BaseModel, Field
 from datetime import datetime
+import uuid
 
 class Severity(Enum):
     INFO = "info"
@@ -8,7 +9,7 @@ class Severity(Enum):
     CRITICAL = "critical"
 
 class AlertEvent(BaseModel):
-    id: UUID4 = Field(default_factory=UUID4)
+    id: str = Field(default_factory=lambda: str(uuid.uuid4()))
     severity: Severity
     message: str
     timestamp : datetime = Field(default_factory=datetime.now)

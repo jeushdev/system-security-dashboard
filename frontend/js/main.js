@@ -20,10 +20,13 @@ function connectWebSocket() {
             renderProcesses(data.processes);
         }
         if (data.connections) {
-        renderConnections(data.connections);
+            renderConnections(data.connections);
         }
         if (data.auth_attempts) {
-        renderAuth(data.auth_attempts);
+            renderAuth(data.auth_attempts);
+        }
+        if (data.alerts) {
+            handleAlerts(data.alerts);
         }
     };
 

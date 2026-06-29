@@ -36,7 +36,8 @@ class AlertService:
                     source="processes"
                 ))
 
-        current_ports = set(payload.get("open_ports", []))
+        ports_list = payload.get("ports", [])
+        current_ports = {p.get("port") for p in ports_list if isinstance(p, dict) and "port" in p}
 
         newly_opened_ports = current_ports - self.previous_ports
 
