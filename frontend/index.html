@@ -3,100 +3,165 @@
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Dashboard</title>
+        <meta name="theme-color" content="#050816">
+        <title>Personal Security Dashboard</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
         <link rel="stylesheet" href="css/dashboard.css">
     </head>
-    <body>
-        <div id="cpu-card" class="card">
-            CPU: -
-        </div>
+    <body class="dashboard-page">
+        <div class="page-backdrop page-backdrop-one"></div>
+        <div class="page-backdrop page-backdrop-two"></div>
+
+        <main class="dashboard-shell">
+            <header class="dashboard-header glass-panel">
+                <div>
+                    <p class="eyebrow">Personal Security Dashboard</p>
+                    <h1>Live machine posture at a glance</h1>
+                    <p class="hero-copy">Open ports, active sessions, process load, network connections, and login activity in one fast, readable control surface.</p>
+                </div>
+
+                <div class="header-badges" aria-label="System status">
+                    <span class="status-pill status-pill-live">Live telemetry</span>
+                    <span class="status-pill">Dark mode UI</span>
+                    <span class="status-pill">Docker ready</span>
+                </div>
+            </header>
+
+            <section class="hero-grid">
+                <div id="cpu-card" class="card metric-card glass-panel">
+                    CPU: -
+                </div>
+
+                <section class="panel chart-panel glass-panel" aria-labelledby="cpu-chart-title">
+                    <div class="panel-header">
+                        <div>
+                            <p class="eyebrow">Performance trend</p>
+                            <h2 id="cpu-chart-title">CPU usage over time</h2>
+                        </div>
+                    </div>
+                    <div class="chart-wrap">
+                        <canvas id="cpuChart"></canvas>
+                    </div>
+                </section>
+            </section>
+
+            <section class="panels-grid">
+                <div class="panel glass-panel">
+                    <div class="panel-header">
+                        <div>
+                            <p class="eyebrow">Exposure</p>
+                            <h3>Listening ports</h3>
+                        </div>
+                    </div>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Port</th>
+                                    <th>PID</th>
+                                    <th>Process</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="ports-table-body"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="panel glass-panel">
+                    <div class="panel-header">
+                        <div>
+                            <p class="eyebrow">System load</p>
+                            <h3>Running processes</h3>
+                        </div>
+                    </div>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>PID</th>
+                                    <th>User</th>
+                                    <th>CPU %</th>
+                                    <th>RAM %</th>
+                                </tr>
+                            </thead>
+                            <tbody id="processes-table-body"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="panel glass-panel">
+                    <div class="panel-header">
+                        <div>
+                            <p class="eyebrow">Traffic</p>
+                            <h3>Active network connections</h3>
+                        </div>
+                    </div>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Local Address</th>
+                                    <th>Remote Address</th>
+                                    <th>Process (PID)</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="connections-table-body"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="panel glass-panel">
+                    <div class="panel-header">
+                        <div>
+                            <p class="eyebrow">Authentication</p>
+                            <h3>Failed login attempts</h3>
+                        </div>
+                    </div>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Timestamp</th>
+                                    <th>Event Message</th>
+                                </tr>
+                            </thead>
+                            <tbody id="auth-table-body"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <section class="panel alerts-card glass-panel">
+                <div class="panel-header">
+                    <div>
+                        <p class="eyebrow">Alert stream</p>
+                        <h2><span class="icon">🚨</span> Active alerts</h2>
+                    </div>
+                </div>
+                <div class="table-container">
+                    <table id="alerts-table">
+                        <thead>
+                            <tr>
+                                <th>Time</th>
+                                <th>Severity</th>
+                                <th>Source</th>
+                                <th>Message</th>
+                            </tr>
+                        </thead>
+                        <tbody id="alerts-body"></tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
 
         <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
-        <div style="width: 800px; max-width: 100%;">
-            <canvas id="cpuChart"></canvas>
-        </div>
-
-        <table>
-            <thead>
-                <tr>
-                    <th>Port</th>
-                    <th>PID</th>
-                    <th>Process</th>
-                    <th>Status</th>
-                </tr>
-            </thead>
-            <tbody id="ports-table-body">
-
-            </tbody>
-        </table>
-
-        <div class="panel">
-            <h3>Running Processes (Top 20)</h3>
-            <table>
-                <thead>
-                    <tr>
-                        <th>Name</th>
-                        <th>PID</th>
-                        <th>User</th>
-                        <th>CPU %</th>
-                        <th>RAM %</th>
-                    </tr>
-                </thead>
-                <tbody id="processes-table-body">
-                    </tbody>
-            </table>
-        </div>
-
-        <div class="panel">
-            <h3>Active Network Connections</h3>
-            <table>
-                <thead>
-                    <tr>
-                        <th>Local Address</th>
-                        <th>Remote Address</th>
-                        <th>Process (PID)</th>
-                        <th>Status</th>
-                    </tr>
-                </thead>
-                <tbody id="connections-table-body">
-                    </tbody>
-            </table>
-        </div>
-
-        <div class="panel">
-            <h3>Failed Login Attempts (Brute Force Monitor)</h3>
-            <table>
-                <thead>
-                    <tr>
-                        <th>Timestamp</th>
-                        <th>Event Message</th>
-                    </tr>
-                </thead>
-                <tbody id="auth-table-body">
-                    </tbody>
-            </table>
-        </div>
-
         <div id="toast-container" class="toast-container"></div>
-
-        <div class="card alerts-card">
-            <h2><span class="icon">🚨</span> Active Alerts</h2>
-            <div class="table-container">
-                <table id="alerts-table">
-                    <thead>
-                        <tr>
-                            <th>Time</th>
-                            <th>Severity</th>
-                            <th>Source</th>
-                            <th>Message</th>
-                        </tr>
-                    </thead>
-                    <tbody id="alerts-body">
-                        </tbody>
-                </table>
-            </div>
-        </div>
 
         <script src="js/charts.js" defer></script>
         <script src="js/panels/ports.js"></script>
