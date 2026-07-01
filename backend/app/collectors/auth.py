@@ -1,7 +1,18 @@
-import subprocess, json
+import subprocess, json, platform
 
 class AuthCollector:
     def collect(self):
+        current_os = platform.system()
+
+        if current_os == "Windows":
+            return self._get_windows_auth_stats()
+        if current_os == "Linux":
+            return self._get_linux_auth_stats()
+        
+        return {"auth_attempts": []}
+        
+
+    def _get_windows_auth_stats(self):
         try:
             ps_script = "Get-WinEvent -FilterHashtable @{LogName='Security'; Id=4625} -MaxEvents 5 -ErrorAction SilentlyContinue | Select-Object TimeCreated, Message | ConvertTo-Json"
 
@@ -21,5 +32,29 @@ class AuthCollector:
                     "message": str(log.get("Message", "No details available."))
                 })
             return {"auth_attempts": clean_logs}
+        except Exception as e:
+            return {"auth_attempts": []}
+        
+    def _get_linux_auth_stats(self):
+        try:
+            log_file = "/var/log/auth.log"
+            with open(log_file,'r' ) as f:
+                lines = f.readlines()[-50:]
+            
+            clean_logs = []
+            for line in lines:
+                if "failed password" in line or "authentication" in line.lower():
+                    clean_logs.append({
+                        "time": line[:15],
+                        "message": line[16:].strip()
+                    })
+            
+            return {"auth_attempts": clean_logs[-5:]}
+            
+
+                
+
+           
+
         except Exception as e:
             return {"auth_attempts": []}
