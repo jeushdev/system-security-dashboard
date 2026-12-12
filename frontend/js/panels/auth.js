@@ -17,8 +17,8 @@ function renderAuth(authArray) {
         row.classList.add('danger-row');
 
         row.innerHTML = `
-            <td><strong>${log.time}</strong></td>
-            <td>${log.message}</td>
+            <td><strong>${escapeHtml(log.time)}</strong></td>
+            <td>${escapeHtml(log.message)}</td>
         `;
 
         tableBody.appendChild(row);

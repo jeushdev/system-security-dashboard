@@ -73,7 +73,7 @@ cp .env.example .env
 docker compose up
 ```
 
-Open `http://localhost` in your browser. Linux recommended — auth log parsing requires `/var/log/auth.log`.
+Open `http://localhost:8080` in your browser. See [SECURITY.md](SECURITY.md) for the access controls. Linux recommended — auth log parsing requires `/var/log/auth.log`.
 
 **Configuration** — edit `.env` to adjust thresholds:
 ```

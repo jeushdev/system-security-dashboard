@@ -3,6 +3,14 @@ function connectWebSocket() {
     
     const ws = new WebSocket('ws://localhost:8000/ws');
 
+    // If DASHBOARD_TOKEN is set, open the page as /#your-token
+    ws.onopen = function() {
+        const token = decodeURIComponent(location.hash.slice(1));
+        if (token) {
+            ws.send(token);
+        }
+    };
+
     ws.onmessage = function(event) {
         const data = JSON.parse(event.data);
 

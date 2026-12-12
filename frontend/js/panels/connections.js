@@ -12,9 +12,9 @@ function renderConnections(connectionsArray) {
         const statusText = conn.flagged ? 'SUSPICIOUS' : 'OK';
 
         row.innerHTML = `
-            <td>${conn.local_address}</td>
-            <td>${conn.remote_address}</td>
-            <td><strong>${conn.process_name}</strong> (${conn.pid})</td>
+            <td>${escapeHtml(conn.local_address)}</td>
+            <td>${escapeHtml(conn.remote_address)}</td>
+            <td><strong>${escapeHtml(conn.process_name)}</strong> (${escapeHtml(conn.pid)})</td>
             <td><strong>${statusText}</strong></td>
         `;
 

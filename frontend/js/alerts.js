@@ -13,8 +13,8 @@ function handleAlerts(newAlerts) {
         row.innerHTML = `
             <td>${time}</td>
             <td><span class="badge badge-${alert.severity.toLowerCase()}">${alert.severity}</span></td>
-            <td>${alert.source.toUpperCase()}</td>
-            <td>${alert.message}</td>
+            <td>${escapeHtml(alert.source.toUpperCase())}</td>
+            <td>${escapeHtml(alert.message)}</td>
         `;
         
        tableBody.insertBefore(row, tableBody.firstChild);

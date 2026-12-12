@@ -14,9 +14,9 @@ function renderPorts(portsArray) {
         const statusText = port.flagged ? 'DANGER' : 'SAFE';
 
         row.innerHTML = `
-            <td>${port.port}</td>
-            <td>${port.pid}</td>
-            <td>${port.process_name}</td>
+            <td>${escapeHtml(port.port)}</td>
+            <td>${escapeHtml(port.pid)}</td>
+            <td>${escapeHtml(port.process_name)}</td>
             <td><strong>${statusText}</strong></td>
         `;
 
