@@ -3,12 +3,14 @@ services:
     build: 
       context: ./backend
     ports:
-      - "8000:8000"    # <-- Backend gets port 8000
+      - "127.0.0.1:8000:8000"    # <-- Backend, this machine only
+    environment:
+      - DASHBOARD_TOKEN=${DASHBOARD_TOKEN:-}
 
   frontend:
     image: nginx:alpine
     ports:
-      - "8080:80"      # <-- Frontend gets port 8080
+      - "127.0.0.1:8080:80"      # <-- Frontend, this machine only
     volumes:
       - ./frontend:/usr/share/nginx/html:ro
       - ./nginx/nginx.conf:/etc/nginx/conf.d/default.conf:ro

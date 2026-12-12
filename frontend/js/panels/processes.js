@@ -11,9 +11,9 @@ function renderProcesses(processesArray) {
         const cpuStr = proc.cpu_percent.toFixed(1) + '%';
         const memStr = proc.memory_percent.toFixed(1) + '%';
         row.innerHTML = `
-            <td><strong>${proc.name}</strong></td>
-            <td>${proc.pid}</td>
-            <td>${proc.username}</td>
+            <td><strong>${escapeHtml(proc.name)}</strong></td>
+            <td>${escapeHtml(proc.pid)}</td>
+            <td>${escapeHtml(proc.username)}</td>
             <td>${cpuStr}</td>
             <td>${memStr}</td>
         `;
